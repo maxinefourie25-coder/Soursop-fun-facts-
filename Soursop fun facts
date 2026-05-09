@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soursop Tree Fun Facts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .fact-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1.2em;
+            line-height: 1.6;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn-new-fact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-new-fact:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-new-fact:active {
+            transform: translateY(-1px);
+        }
+
+        .fact-counter {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 15px;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 5px;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .fact-box {
+                font-size: 1em;
+                padding: 20px;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌳 Soursop Tree Facts</h1>
+        <p class="subtitle">Discover fascinating information about these tropical trees!</p>
+        
+        <div class="fact-box" id="factBox">
+            Click the button below to discover a fun fact!
+        </div>
+
+        <div class="button-group">
+            <button class="btn-new-fact" onclick="displayNewFact()">
+                <span class="emoji">🍃</span> Get a New Fact
+            </button>
+        </div>
+
+        <div class="fact-counter">
+            <p id="counter">Fact #: 0 / 12</p>
+        </div>
+    </div>
+
+    <script>
+        const facts = [
+            "🌍 Soursop trees are native to tropical regions of Central and South America, but are now grown in tropical and subtropical areas worldwide.",
+            
+            "🍍 The soursop fruit can weigh up to 4 kg (9 lbs) and has a bumpy, green skin that looks like a pinecone or dinosaur egg!",
+            
+            "❄️ Soursop trees prefer warm temperatures and cannot tolerate freezing weather. They thrive best between 20-27°C (68-80°F).",
+            
+            "💪 The fruit is packed with vitamin C, providing about 20% of the daily recommended value in just one serving.",
+            
+            "🌿 Traditionally, almost every part of the soursop tree has been used in folk medicine, including leaves, bark, roots, and seeds.",
+            
+            "🎯 The fruit's name 'soursop' comes from the Dutch word 'zuurzak,' meaning 'sour bag,' referring to its tart taste.",
+            
+            "🌳 A mature soursop tree can reach heights of 6-10 meters (20-33 feet) and produce fruit year-round in ideal conditions.",
+            
+            "🥤 Soursop juice and drinks are popular in Latin America and the Caribbean, often called 'guanabana' in Spanish.",
+            
+            "🐝 Soursop flowers are pollinated by beetles and certain bee species, and the flowers have a unique musty smell to attract pollinators.",
+            
+            "📊 The main soursop-producing countries are Colombia, Brazil, Ecuador, and Peru, which together produce thousands of tons annually.",
+            
+            "🍃 Soursop leaves have been traditionally brewed into tea and used in various cultures for their potential health benefits.",
+            
+            "🌱 Soursop trees are relatively fast-growing and can begin producing fruit within 3-5 years from planting, making them economically valuable."
+        ];
+
+        let currentFactIndex = -1;
+        let factsShown = 0;
+
+        function displayNewFact() {
+            const randomIndex = Math.floor(Math.random() * facts.length);
+            currentFactIndex = randomIndex;
+            const factBox = document.getElementById('factBox');
+            const counter = document.getElementById('counter');
+            
+            factBox.textContent = facts[randomIndex];
+            factsShown++;
+            counter.textContent = `Fact #${factsShown} / ${facts.length}`;
+            
+            // Add animation
+            factBox.style.animation = 'none';
+            setTimeout(() => {
+                factBox.style.animation = 'fadeIn 0.5s ease-in';
+            }, 10);
+        }
+
+        // Add fade-in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Display initial fact on page load
+        window.addEventListener('load', () => {
+            displayNewFact();
+        });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soursop Tree Fun Facts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .fact-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1.2em;
+            line-height: 1.6;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn-new-fact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-new-fact:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-new-fact:active {
+            transform: translateY(-1px);
+        }
+
+        .fact-counter {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 15px;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 5px;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .fact-box {
+                font-size: 1em;
+                padding: 20px;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌳 Soursop Tree Facts</h1>
+        <p class="subtitle">Discover fascinating information about these tropical trees!</p>
+        
+        <div class="fact-box" id="factBox">
+            Click the button below to discover a fun fact!
+        </div>
+
+        <div class="button-group">
+            <button class="btn-new-fact" onclick="displayNewFact()">
+                <span class="emoji">🍃</span> Get a New Fact
+            </button>
+        </div>
+
+        <div class="fact-counter">
+            <p id="counter">Fact #: 0 / 12</p>
+        </div>
+    </div>
+
+    <script>
+        const facts = [
+            "🌍 Soursop trees are native to tropical regions of Central and South America, but are now grown in tropical and subtropical areas worldwide.",
+            
+            "🍍 The soursop fruit can weigh up to 4 kg (9 lbs) and has a bumpy, green skin that looks like a pinecone or dinosaur egg!",
+            
+            "❄️ Soursop trees prefer warm temperatures and cannot tolerate freezing weather. They thrive best between 20-27°C (68-80°F).",
+            
+            "💪 The fruit is packed with vitamin C, providing about 20% of the daily recommended value in just one serving.",
+            
+            "🌿 Traditionally, almost every part of the soursop tree has been used in folk medicine, including leaves, bark, roots, and seeds.",
+            
+            "🎯 The fruit's name 'soursop' comes from the Dutch word 'zuurzak,' meaning 'sour bag,' referring to its tart taste.",
+            
+            "🌳 A mature soursop tree can reach heights of 6-10 meters (20-33 feet) and produce fruit year-round in ideal conditions.",
+            
+            "🥤 Soursop juice and drinks are popular in Latin America and the Caribbean, often called 'guanabana' in Spanish.",
+            
+            "🐝 Soursop flowers are pollinated by beetles and certain bee species, and the flowers have a unique musty smell to attract pollinators.",
+            
+            "📊 The main soursop-producing countries are Colombia, Brazil, Ecuador, and Peru, which together produce thousands of tons annually.",
+            
+            "🍃 Soursop leaves have been traditionally brewed into tea and used in various cultures for their potential health benefits.",
+            
+            "🌱 Soursop trees are relatively fast-growing and can begin producing fruit within 3-5 years from planting, making them economically valuable."
+        ];
+
+        let currentFactIndex = -1;
+        let factsShown = 0;
+
+        function displayNewFact() {
+            const randomIndex = Math.floor(Math.random() * facts.length);
+            currentFactIndex = randomIndex;
+            const factBox = document.getElementById('factBox');
+            const counter = document.getElementById('counter');
+            
+            factBox.textContent = facts[randomIndex];
+            factsShown++;
+            counter.textContent = `Fact #${factsShown} / ${facts.length}`;
+            
+            // Add animation
+            factBox.style.animation = 'none';
+            setTimeout(() => {
+                factBox.style.animation = 'fadeIn 0.5s ease-in';
+            }, 10);
+        }
+
+        // Add fade-in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Display initial fact on page load
+        window.addEventListener('load', () => {
+            displayNewFact();
+        });
+    </script>
+</body>
+</html>
